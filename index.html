@@ -71,15 +71,22 @@
   /* Signature: swinging ID badge on a lanyard */
   .stage{position:relative;height:620px;display:flex;justify-content:center}
   .lanyard{position:absolute;top:-90px;left:50%;width:0;transform-origin:0 0;touch-action:none;will-change:transform}
-  .strap{position:absolute;left:-17px;top:0;width:34px;height:250px;background:linear-gradient(90deg,#c24d0c,var(--orange) 30%,var(--orange) 70%,#c24d0c);
-    border-radius:0 0 4px 4px;display:flex;justify-content:center;padding-top:110px}
-  .strap b{writing-mode:vertical-rl;font:700 12px var(--head);letter-spacing:.18em;color:#1a0b02;opacity:.85}
-  .clip{position:absolute;left:-14px;top:244px;width:28px;height:22px;border-radius:4px;background:linear-gradient(#d9dde3,#8d939c)}
-  .ring{position:absolute;left:-9px;top:262px;width:18px;height:22px;border:3px solid #b9bec6;border-radius:50%}
+  .strap{position:absolute;left:-18px;top:0;width:36px;height:246px;border-radius:0 0 3px 3px;
+    display:flex;justify-content:center;padding-top:96px;overflow:hidden;
+    background:
+      repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),          /* woven ribs */
+      linear-gradient(90deg,#8f3305 0,#d9560f 14%,#ff7a2e 38%,#ff8a45 50%,#ff7a2e 62%,#d9560f 86%,#8f3305 100%);
+    box-shadow:inset 0 -14px 18px -10px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.45);
+    -webkit-mask-image:linear-gradient(transparent 0,#000 70px);mask-image:linear-gradient(transparent 0,#000 70px)}
+  .strap::before,.strap::after{content:"";position:absolute;top:0;bottom:6px;width:0;border-left:1px dashed rgba(60,18,0,.55)}  /* stitching */
+  .strap::before{left:4px}.strap::after{right:4px}
+  .strap b{position:relative;writing-mode:vertical-rl;font:700 11px var(--head);letter-spacing:.22em;color:#2a0f02;
+    text-shadow:0 1px 0 rgba(255,190,140,.45)}
+  .hook{position:absolute;left:-22px;top:236px;width:44px;height:58px;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
   .badge{position:absolute;left:-150px;top:280px;width:300px;background:#f4f1ea;color:#111;border-radius:16px;padding:14px;cursor:grab;user-select:none;
     box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
   .badge:active{cursor:grabbing}
-  .badge .slot{width:56px;height:9px;border-radius:9px;background:#d7d2c6;margin:0 auto 10px}
+  .badge .slot{width:58px;height:10px;border-radius:10px;background:#1a1c21;margin:0 auto 10px;box-shadow:inset 0 2px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.7)}
   .badge .top{display:flex;justify-content:space-between;align-items:center;font:700 10px var(--head);letter-spacing:.06em}
   .badge .tag{background:var(--orange);color:#fff;padding:3px 7px;border-radius:3px}
   .badge .big{font:700 34px/1 var(--head);letter-spacing:-.01em;margin:10px 0 8px;text-transform:uppercase}
@@ -106,18 +113,27 @@
   .about{display:grid;grid-template-columns:1fr 380px 1fr;gap:40px;align-items:center}
   .about .hi{font:700 clamp(40px,5vw,60px)/1.02 var(--head);margin:0 0 24px;color:var(--ink)}
   .about .hi span{color:var(--orange)}
-  .portrait{position:relative;width:340px;height:420px;margin:0 auto}
-  .portrait::before,.portrait::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,106,26,.25);inset:-30px 0 auto;height:340px;width:340px;left:0}
-  .portrait::after{inset:10px 40px auto;width:260px;height:260px;border-color:rgba(255,161,73,.2)}
-  .portrait img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:22px;
-    -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);
-    filter:saturate(1.05);transition:filter .3s}
-  .portrait:hover img{filter:saturate(1.1) drop-shadow(0 0 24px var(--glow))}
+  .portrait{position:relative;width:330px;height:430px;margin:0 auto}
+  .orbit{position:absolute;left:50%;top:150px;border-radius:50%;border:1px solid rgba(255,106,26,.22);translate:-50% -50%;pointer-events:none}
+  .orbit.o1{width:420px;height:420px;animation:spin 24s linear infinite}
+  .orbit.o2{width:340px;height:340px;border-color:rgba(255,161,73,.16);animation:spin 16s linear infinite reverse}
+  .orbit::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--orange2);box-shadow:0 0 12px 3px var(--glow)}
+  @keyframes spin{to{rotate:360deg}}
+  @media (prefers-reduced-motion:reduce){.orbit{animation:none}}
+  .frame{position:relative;z-index:1;height:100%;padding:2px;border-radius:170px 170px 26px 26px;
+    background:linear-gradient(165deg,var(--orange2),rgba(255,106,26,.35) 35%,rgba(255,106,26,0) 75%);
+    box-shadow:0 -10px 60px -10px rgba(255,106,26,.35);transition:box-shadow .3s,transform .3s}
+  .frame::after{content:"";position:absolute;inset:2px;border-radius:168px 168px 24px 24px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,106,26,.10),transparent 30%,transparent 60%,rgba(8,9,12,.85) 100%),
+               radial-gradient(120% 70% at 50% 10%,transparent 55%,rgba(8,9,12,.55))}
+  .frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:168px 168px 24px 24px;
+    filter:saturate(1.05) contrast(1.03)}
+  .portrait:hover .frame{box-shadow:0 -10px 80px -6px rgba(255,106,26,.6);transform:translateY(-4px)}
   .portrait canvas{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);z-index:2;pointer-events:none}
   .about p{color:var(--muted);margin:0 0 16px}
   .about p b{color:var(--ink);font-weight:600}
   .about p em{color:var(--orange2);font-style:normal;font-weight:600}
-  @media (max-width:980px){.about{grid-template-columns:1fr}.portrait{width:280px;height:350px}.portrait::before{width:280px;height:280px}.portrait::after{display:none}}
+  @media (max-width:980px){.about{grid-template-columns:1fr}.portrait{width:270px;height:350px;margin-top:40px}.orbit.o1{width:330px;height:330px;top:120px}.orbit.o2{width:270px;height:270px;top:120px}.frame{border-radius:140px 140px 22px 22px}.frame img,.frame::after{border-radius:138px 138px 20px 20px}}
 
   /* Projects */
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -213,8 +229,16 @@
     <div class="stage">
       <div class="lanyard" id="lanyard">
         <div class="strap"><b>LWIN ARKAR OO</b></div>
-        <div class="clip"></div>
-        <div class="ring"></div>
+        <svg class="hook" viewBox="0 0 44 58" aria-hidden="true">
+          <defs>
+            <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#6d737c"/><stop offset=".35" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#b9bfc7"/><stop offset="1" stop-color="#5d636b"/></linearGradient>
+          </defs>
+          <rect x="6" y="0" width="32" height="16" rx="3" fill="url(#steel)"/>
+          <rect x="6" y="10" width="32" height="3" fill="rgba(0,0,0,.18)"/>
+          <rect x="17" y="15" width="10" height="7" rx="2" fill="url(#steel)"/>
+          <path d="M22 22c-8 0-11 7-11 14 0 9 5 16 11 16s11-7 11-16" fill="none" stroke="url(#steel)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M33 36v-8" stroke="#8b919a" stroke-width="3" stroke-linecap="round"/>
+        </svg>
         <div class="badge" id="badge" role="img" aria-label="ID badge: Lwin Arkar Oo, Network Engineer, IT support, network and cloud">
           <div class="slot"></div>
           <div class="top"><span class="tag">IT SUPPORT</span><span>BANGKOK · TH</span></div>
@@ -238,7 +262,9 @@
         <a class="btn primary" href="#contact">Work with me</a>
       </div>
       <div class="portrait" id="portrait">
-        <img src="photo.jpg" alt="Portrait of Lwin Arkar Oo" width="480" height="600">
+        <span class="orbit o1" aria-hidden="true"></span>
+        <span class="orbit o2" aria-hidden="true"></span>
+        <div class="frame"><img src="photo.jpg" alt="Portrait of Lwin Arkar Oo" width="480" height="600"></div>
         <canvas id="bolts" aria-hidden="true"></canvas>
       </div>
       <div>
